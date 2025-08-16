@@ -14,18 +14,17 @@ export class AppComponent {
   statuses = TASK_STATUSES;
 
   task = signal<Task>({
-    id: 'T-001',
-    titulo: 'Implementar timeline exportable',
-    descripcion: 'Primer prototipo visual con exportación a PNG',
-    estado: 'en_progreso',
-    fechaInicio: '2025-08-10',
-    fechaFinEstimada: '2025-08-20',
+    id: '1',
+    titulo: 'Tarea de ejemplo',
+    descripcion: 'Descripción de la tarea',
+    estado: this.statuses[6],
+    fechaInicio: '2025-08-15',
+    fechaFinEstimada: '2025-08-20'
   });
 
   onEstadoChange({ e }: { e: Event; }) {
     const newStatus = (e.target as HTMLSelectElement).value as TaskStatus;
     this.task.mutate(t => t.estado = newStatus);
-    console.log(this.task());
   }
 
   humanize(s: string): string {

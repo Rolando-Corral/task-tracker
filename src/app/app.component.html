@@ -1,7 +1,7 @@
  <main class="container">
       <h1>Timeline de Tareas – Prototipo</h1>
 
-      <section class="card">
+      <section class="card shadow">
         <label>
           Estado actual:
           <select [value]="task().estado" (change)="onEstadoChange({ e: $event })">
@@ -11,4 +11,4 @@
 
         <app-task-timeline [task]="task()"></app-task-timeline>
       </section>
-    </main>
+  </main>

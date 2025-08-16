@@ -1,0 +1,24 @@
+ .timeline-wrapper { display: flex; flex-direction: column; gap: 1rem; }
+    .header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .titles { display: flex; flex-direction: column; gap: .25rem; }
+    .task-title { margin: 0; font-size: 1.25rem; }
+    .dates { display: flex; gap: 1rem; font-size: .875rem; opacity: .8; }
+    .export-btn { padding: .5rem .85rem; border: none; border-radius: .75rem; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+
+    .timeline-card { background: #fff; border-radius: 1rem; padding: 1rem; box-shadow: 0 6px 20px rgba(0,0,0,.07); }
+    .steps { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: center; gap: .5rem; }
+
+    .step { display: grid; justify-items: center; gap: .5rem; text-align: center; }
+    .dot { width: 18px; height: 18px; border-radius: 999px; border: 2px solid #ccc; background: #eee; }
+    .label { font-size: .8rem; max-width: 8rem; }
+
+    .connector { height: 4px; border-radius: 4px; background: #e5e7eb; }
+
+    .step.done .dot { background: #34d399; border-color: #10b981; }
+    .connector.done { background: #34d399; }
+
+    .step.current .dot { background: #60a5fa; border-color: #3b82f6; box-shadow: 0 0 0 4px rgba(59,130,246,.15); }
+
+    .step.blocked .dot { background: #f87171; border-color: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,.15); }
+
+    .step.pending .dot { background: #eee; border-color: #d1d5db; }

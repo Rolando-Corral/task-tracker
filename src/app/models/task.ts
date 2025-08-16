@@ -12,10 +12,6 @@ export const TASK_STATUSES = [
 export type TaskStatus = typeof TASK_STATUSES[number];
 
 export interface Task {
-  id: string;
-  titulo: string;
-  descripcion?: string;
-  estado: TaskStatus;
-  fechaInicio: string;        // ISO string (ej: '2025-08-15')
-  fechaFinEstimada: string;   // ISO string
+  estado: string;
+  porcentaje: number;
 }

@@ -1,41 +1,43 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Task, TASK_STATUSES, TaskStatus } from './models/task';
-import { TaskTimelineComponent } from './components/task-timeline/task-timeline.component';
+import { TimelineComponent } from './features/timeline/timeline.component';
+import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { Task } from './models/task';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, TaskTimelineComponent],
+  imports: [CommonModule, TimelineComponent, ReactiveFormsModule, FormsModule],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
-export class AppComponent {
-  statuses = TASK_STATUSES;
+export class AppComponent implements OnInit {
 
-  task = signal<Task>({
-    id: '1',
-    titulo: 'Tarea de ejemplo',
-    descripcion: 'Descripción de la tarea',
-    estado: this.statuses[6],
-    fechaInicio: '2025-08-15',
-    fechaFinEstimada: '2025-08-20'
+   public taskDescs: Task[] = [
+    { estado: 'analisis', porcentaje: 14 },
+    { estado: 'validacion recursos', porcentaje: 28 },
+    { estado: 'en_progreso', porcentaje: 42 },
+    { estado: 'en_revision', porcentaje: 56 },
+    { estado: 'corrigiendo', porcentaje: 70 },
+    { estado: 'entregado', porcentaje: 84 },
+    { estado: 'deployado', porcentaje: 100 },
+  ];
+
+  public taskForm = this.fb.group({
+    Description: [''],
   });
 
-  onEstadoChange({ e }: { e: Event; }) {
-    const newStatus = (e.target as HTMLSelectElement).value as TaskStatus;
-    this.task.mutate(t => t.estado = newStatus);
+  public taskDesc: Task = { estado: '', porcentaje: 0 };
+
+  constructor(private fb: FormBuilder) {}
+
+  ngOnInit(): void {
+    // Reacciona a los cambios del select
+    this.taskForm.get('Description')?.valueChanges.subscribe(value => {
+      const objectToSend = this.taskDescs.find(task => task.estado === value);
+      this.taskDesc = objectToSend ?? { estado: '', porcentaje: 0 };
+      console.log('Nuevo estado seleccionado:', this.taskDesc);
+    });
   }
 
-  humanize(s: string): string {
-    return s
-      .replace('validacion_recursos', 'validación de recursos')
-      .replace('en_progreso', 'en progreso')
-      .replace('en_revision', 'en revisión')
-      .replace('deployado', 'deployado')
-      .replace('analisis', 'análisis')
-      .replace('corrigiendo', 'corrigiendo')
-      .replace('bloqueado', 'bloqueado')
-      .replace(/_/g, ' ');
-  }
 }

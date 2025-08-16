@@ -1,14 +1,17 @@
- <main class="container">
-      <h1>Timeline de Tareas – Prototipo</h1>
+<main class="container">
+  <h1>Timeline de Tareas – Prototipo</h1>
 
-      <section class="card shadow">
-        <label>
-          Estado actual:
-          <select [value]="task().estado" (change)="onEstadoChange({ e: $event })">
-            <option *ngFor="let s of statuses" [value]="s">{{ humanize(s) }}</option>
-          </select>
-        </label>
+<form [formGroup]="taskForm">
+  <label for="taskSelect">Selecciona estado:</label>
+  <select id="taskSelect" formControlName="Description" class="form-control">
+    <option *ngFor="let task of taskDescs" [value]="task.estado">
+      {{ task.estado }}
+    </option>
+  </select>
+</form>
 
-        <app-task-timeline [task]="task()"></app-task-timeline>
-      </section>
-  </main>
+<!-- El hijo recibe siempre el objeto actual -->
+<app-timeline [taskDescription]="taskDesc"></app-timeline>
+
+
+</main>

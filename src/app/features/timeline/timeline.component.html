@@ -1,0 +1,23 @@
+<div class="timeline-wrapper">
+
+        <div class="card text-center shadow p-3" id="timeline" [attr.data-estado]="taskDescription.estado">
+            <h2>{{ taskDescription.estado }}</h2>
+            <div class="progress">
+                <div
+                    class="progress-bar bg-primary"
+                    role="progressbar"
+                    [style.width.%]="progressValue"
+                    [attr.aria-valuenow]="progressValue"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                >
+                    {{ progressDescription }}
+                </div>
+            </div>
+        </div>
+
+
+    <button class="btn btn-secondary" (click)="exportToPNG()">Exportar PNG</button>
+    
+
+</div>

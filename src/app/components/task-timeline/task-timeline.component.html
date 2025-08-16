@@ -1,0 +1,30 @@
+  <div class="timeline-wrapper">
+      <div class="header">
+        <div class="titles">
+          <h2 class="task-title">{{ task?.titulo }}</h2>
+          <div class="dates">
+            <span>Inicio: {{ task?.fechaInicio }}</span>
+            <span>Fin estimado: {{ task?.fechaFinEstimada }}</span>
+          </div>
+        </div>
+        <button class="export-btn" (click)="exportAsPng()">Exportar PNG</button>
+      </div>
+
+      <div #timelineRef class="timeline-card" [attr.data-estado]="task?.estado">
+        <div class="steps">
+          <ng-container *ngFor="let s of statuses; let i = index">
+            <div class="step"
+                 [class.done]="i < currentIndex()"
+                 [class.current]="i === currentIndex()"
+                 [class.pending]="i > currentIndex()"
+                 [class.blocked]="s === 'bloqueado' && i === currentIndex()">
+              <div class="dot"></div>
+              <div class="label">{{ humanize(s) }}</div>
+            </div>
+            <div class="connector" *ngIf="i < statuses.length - 1"
+                 [class.done]="i < currentIndex()"
+                 [class.pending]="i >= currentIndex()"></div>
+          </ng-container>
+        </div>
+      </div>
+    </div>

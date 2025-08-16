@@ -1,24 +1,50 @@
- .timeline-wrapper { display: flex; flex-direction: column; gap: 1rem; }
-    .header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .titles { display: flex; flex-direction: column; gap: .25rem; }
-    .task-title { margin: 0; font-size: 1.25rem; }
-    .dates { display: flex; gap: 1rem; font-size: .875rem; opacity: .8; }
-    .export-btn { padding: .5rem .85rem; border: none; border-radius: .75rem; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.timeline {
+  position: relative;
+  width: 100%;
+  margin: 2rem 0;
+  padding: 20px;
+   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+border-radius: 16px;
 
-    .timeline-card { background: #fff; border-radius: 1rem; padding: 1rem; box-shadow: 0 6px 20px rgba(0,0,0,.07); }
-    .steps { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: center; gap: .5rem; }
+  .timeline-step {
+    text-align: center;
+    position: relative;
+    flex: 1;
 
-    .step { display: grid; justify-items: center; gap: .5rem; text-align: center; }
-    .dot { width: 18px; height: 18px; border-radius: 999px; border: 2px solid #ccc; background: #eee; }
-    .label { font-size: .8rem; max-width: 8rem; }
+    .circle {
+      width: 30px;
+      height: 30px;
+      margin: 0 auto;
+      border-radius: 50%;
+      border: 2px solid #6c757d;
+      line-height: 26px;
+      font-size: 14px;
+      font-weight: bold;
+      background-color: white;
+      color: #6c757d;
+      transition: all 0.3s ease;
 
-    .connector { height: 4px; border-radius: 4px; background: #e5e7eb; }
+      &.active {
+        background-color: #0d6efd;
+        color: white;
+        border-color: #0d6efd;
+      }
+    }
 
-    .step.done .dot { background: #34d399; border-color: #10b981; }
-    .connector.done { background: #34d399; }
+    .label {
+      margin-top: 8px;
+      font-size: 12px;
+    }
+  }
 
-    .step.current .dot { background: #60a5fa; border-color: #3b82f6; box-shadow: 0 0 0 4px rgba(59,130,246,.15); }
-
-    .step.blocked .dot { background: #f87171; border-color: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,.15); }
-
-    .step.pending .dot { background: #eee; border-color: #d1d5db; }
+  // Línea conectora entre los pasos
+  &::before {
+    content: '';
+    position: absolute;
+    top: 34px;
+    left: 15px;
+    right: 15px;
+    height: 2px;
+    background-color: #7cb3eb;
+  }
+}

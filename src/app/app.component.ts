@@ -13,30 +13,28 @@ import { Task } from './models/task';
 })
 export class AppComponent implements OnInit {
 
-   public taskDescs: Task[] = [
-    { estado: 'analisis', porcentaje: 14 },
-    { estado: 'validacion recursos', porcentaje: 28 },
-    { estado: 'en_progreso', porcentaje: 42 },
-    { estado: 'en_revision', porcentaje: 56 },
-    { estado: 'corrigiendo', porcentaje: 70 },
-    { estado: 'entregado', porcentaje: 84 },
-    { estado: 'deployado', porcentaje: 100 },
+  public taskDescs: Task[] = [
+    { estado: 'analisis' },
+    { estado: 'validacion recursos' },
+    { estado: 'en progreso' },
+    { estado: 'en revision' },
+    { estado: 'corrigiendo' },
+    { estado: 'entregado' },
+    { estado: 'deployado' },
   ];
 
   public taskForm = this.fb.group({
     Description: [''],
   });
 
-  public taskDesc: Task = { estado: '', porcentaje: 0 };
+  public taskDesc: Task = { estado: '' };
 
   constructor(private fb: FormBuilder) {}
 
-  ngOnInit(): void {
-    // Reacciona a los cambios del select
+ ngOnInit(): void {
     this.taskForm.get('Description')?.valueChanges.subscribe(value => {
       const objectToSend = this.taskDescs.find(task => task.estado === value);
-      this.taskDesc = objectToSend ?? { estado: '', porcentaje: 0 };
-      console.log('Nuevo estado seleccionado:', this.taskDesc);
+      this.taskDesc = objectToSend ?? { estado: '' };
     });
   }
 

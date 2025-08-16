@@ -10,8 +10,8 @@
   </select>
 </form>
 
-<!-- El hijo recibe siempre el objeto actual -->
-<app-timeline [taskDescription]="taskDesc"></app-timeline>
+<!-- Timeline completo -->
+<app-timeline [tasks]="taskDescs" [currentTask]="taskDesc"></app-timeline>
 
 
 </main>

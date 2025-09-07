@@ -1,7 +1,7 @@
 import { Component, Input, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import html2canvas from 'html2canvas';
-import { Task } from 'src/app/models/task';
+import { Estado, Task } from 'src/app/models/task';
 
 @Component({
   selector: 'app-timeline',
@@ -13,7 +13,7 @@ import { Task } from 'src/app/models/task';
 export class TimelineComponent implements OnChanges {
 
   @Input() tasks: Task[] = [];
-  @Input() currentTask: Task = { estado: ''};
+  @Input() currentTask: Task = { estado: Estado.analisis };
 
   public activeIndex: number = - 1;
 

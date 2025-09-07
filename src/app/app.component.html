@@ -5,7 +5,7 @@
   <label for="taskSelect">Selecciona estado:</label>
   <select id="taskSelect" formControlName="Description" class="form-control">
     <option *ngFor="let task of taskDescs" [value]="task.estado">
-      {{ task.estado }}
+      {{ task?.estado }}
     </option>
   </select>
 </form>
